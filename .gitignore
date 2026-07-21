@@ -1,0 +1,105 @@
+# =========================================================
+# Python cache and compiled files
+# =========================================================
+
+**/__pycache__/
+*.py[cod]
+*$py.class
+
+
+# =========================================================
+# Python virtual environments
+# =========================================================
+
+**/venv/
+**/.venv/
+**/env/
+**/ENV/
+
+
+# =========================================================
+# Environment variables and secrets
+# =========================================================
+
+**/.env
+**/.env.*
+!**/.env.example
+
+
+# =========================================================
+# Day 1 ETL generated data
+# =========================================================
+
+Day 1/ETL_practice/downloaded/
+Day 1/ETL_practice/silver/
+
+Day 1/ETL_practice/output.csv
+Day 1/ETL_practice/output.parquet
+
+
+# =========================================================
+# Airflow runtime/generated files
+# =========================================================
+
+Day 1/ETL_practice/Airflow/logs/
+Day 1/ETL_practice/Airflow/config/airflow.cfg
+Day 1/ETL_practice/Airflow/airflow.db
+Day 1/ETL_practice/Airflow/*.pid
+
+# Keep placeholder files when needed
+!Day 1/ETL_practice/Airflow/logs/.gitkeep
+!Day 1/ETL_practice/Airflow/config/.gitkeep
+!Day 1/ETL_practice/Airflow/plugins/.gitkeep
+
+
+# =========================================================
+# Python tooling
+# =========================================================
+
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/.ipynb_checkpoints/
+
+.coverage
+coverage.xml
+htmlcov/
+
+
+# =========================================================
+# Packaging/build output
+# =========================================================
+
+**/build/
+**/dist/
+**/*.egg-info/
+**/.eggs/
+
+
+# =========================================================
+# Logs and temporary files
+# =========================================================
+
+*.log
+*.tmp
+*.temp
+*.pid
+
+
+# =========================================================
+# macOS
+# =========================================================
+
+.DS_Store
+.AppleDouble
+.LSOverride
+
+
+# =========================================================
+# Editors
+# =========================================================
+
+.vscode/
+.idea/
+*.swp
+*.swo

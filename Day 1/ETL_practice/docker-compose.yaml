@@ -1,0 +1,53 @@
+services:
+  minio:
+    image: quay.io/minio/minio
+    container_name: minio
+    command: server /data --console-address ":9001"
+
+
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin123
+
+    volumes:
+      - minio_data:/data
+
+    networks:
+      etl_shared:
+        aliases:
+          - zillow-minio
+
+
+  postgress:
+    image: postgres:18
+    container_name: postgres_practice
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_USER: adarsh
+      POSTGRES_PASSWORD: practice_password
+      POSTGRES_DB: postgress_db
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    networks:
+      etl_shared:
+        aliases:
+          - zillow-postgress
+
+volumes:
+  postgres_data:
+  minio_data:
+
+networks:
+  etl_shared:
+    name: etl_shared
+
+  
